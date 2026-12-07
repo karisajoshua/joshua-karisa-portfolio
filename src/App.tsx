@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Arrow, Header, Reveal } from "./components";
 import { LearningLab } from "./LearningLab";
 import { projects, type Project } from "./projects";
+import { CaseStudy } from "./CaseStudy";
 import { toolkit } from "./toolkit";
 
 const method = [
@@ -153,7 +154,7 @@ function Home() {
           ))}
           <details className="project-notes">
             <summary>
-              More project notes <span>Zest Insurance Agency · SSTC</span>
+              More learning work <span>Zest Insurance Agency · SSTC</span>
               <span className="details-plus" aria-hidden="true">
                 +
               </span>
@@ -161,7 +162,7 @@ function Home() {
             <div className="notes-grid">
               {projects.slice(2).map((project) => (
                 <a key={project.id} href={`/work/${project.id}`}>
-                  <span className="label">CASE STUDY IN DEVELOPMENT</span>
+                  <span className="label">{project.status.toUpperCase()}</span>
                   <h3>
                     {project.name}
                     <Arrow direction="up" />
@@ -211,6 +212,25 @@ function Home() {
                 Explore my technical work <Arrow direction="up" />
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
+              <div
+                className="recruiter-downloads"
+                aria-label="Recruiter downloads"
+              >
+                <a
+                  className="text-link"
+                  href="/downloads/Joshua_Karisa_CV.pdf"
+                  download
+                >
+                  Download CV <Arrow direction="down" />
+                </a>
+                <a
+                  className="text-link"
+                  href="/downloads/Joshua_Karisa_Portfolio.pdf"
+                  download
+                >
+                  Portfolio PDF <Arrow direction="down" />
+                </a>
+              </div>
             </div>
           </Reveal>
           <div className="expertise-grid">
@@ -412,79 +432,6 @@ function Home() {
   );
 }
 
-function CaseStudy({ project }: { project: Project }) {
-  return (
-    <>
-      <section className="container case-hero">
-        <a className="back-link" href="/#work">
-          <Arrow />
-          All selected work
-        </a>
-        <p className="eyebrow">CASE STUDY / {project.name.toUpperCase()}</p>
-        <h1>{project.title}</h1>
-        <p className="hero-description">{project.challenge}</p>
-        {project.url && (
-          <a
-            className="button button-primary"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit project <Arrow direction="up" />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        )}
-        {project.image && <ProjectPreview project={project} />}
-      </section>
-      <section className="container case-content" aria-label="Project details">
-        <dl>
-          {[
-            ["Challenge", project.challenge],
-            ["Audience", project.audience],
-            ["Learning strategy", project.approach],
-            ["Delivery", project.delivery],
-            ["Evidence & outcomes", project.evidence],
-          ].map(([title, detail]) => (
-            <div key={title}>
-              <dt>{title}</dt>
-              <dd>{detail}</dd>
-            </div>
-          ))}
-        </dl>
-        {project.source && (
-          <a
-            className="text-link"
-            href={project.source}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {project.sourceLabel}
-            <Arrow direction="up" />
-            <span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        )}
-        {project.id === "barakaz" && (
-          <figure className="support-evidence">
-            <img
-              src="/images/barakaz-help.webp"
-              alt="The live Barakaz Help Center with task-based answers for ordering, tracking and selling."
-              width="1348"
-              height="926"
-              loading="lazy"
-            />
-            <figcaption>
-              Public Help Center · Performance support on the live platform
-            </figcaption>
-          </figure>
-        )}
-        <a className="text-link case-lab-link" href="/#lab">
-          Explore the Learning Lab <Arrow direction="up" />
-        </a>
-      </section>
-    </>
-  );
-}
-
 export function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   const project = projects.find((item) => path === `/work/${item.id}`);
@@ -494,6 +441,25 @@ export function App() {
       : path === "/"
         ? "Joshua Karisa | Instructional Design & Learning Technology"
         : "Page not found | Joshua Karisa";
+    const description =
+      project?.description ||
+      "Joshua Karisa — Instructional Designer and Learning Technology Specialist. Learning platforms, team onboarding and practical digital learning experiences.";
+    const canonical = `https://joshua-karisa-portfolio.vercel.app${path === "/" ? "/" : path}`;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute("content", document.title);
+    document
+      .querySelector('meta[property="og:description"]')
+      ?.setAttribute("content", description);
+    document
+      .querySelector('meta[property="og:url"]')
+      ?.setAttribute("content", canonical);
+    document
+      .querySelector('link[rel="canonical"]')
+      ?.setAttribute("href", canonical);
   }, [path, project]);
   return (
     <>

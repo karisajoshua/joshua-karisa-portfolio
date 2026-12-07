@@ -128,6 +128,14 @@ export function Header() {
             </a>
           ))}
           <a
+            className="nav-cv"
+            href="/downloads/Joshua_Karisa_CV.pdf"
+            download
+            onClick={() => setOpen(false)}
+          >
+            CV <Arrow direction="down" />
+          </a>
+          <a
             className="nav-contact"
             href="/#contact"
             onClick={() => setOpen(false)}
