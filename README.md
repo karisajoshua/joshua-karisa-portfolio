@@ -15,11 +15,14 @@ npm run build
 
 ## Portfolio
 
-- Homepage: selected work, introduction, learning philosophy, ADDIE approach, Learning Lab, official tool marks and recruiter contact.
+- Homepage: learner-view project miniatures, selected work, introduction, learning philosophy, ADDIE approach, Learning Lab, official tool marks and recruiter contact.
+- Every case study opens with an interactive course preview: lesson navigation, sample activities, example responses and session-only completion progress.
 - Barakaz: role-based documentation, Vendor Academy, task tutorial and Canadian operations team knowledge transfer.
 - Shazmeen Bank: course hierarchy, learner experience and public source evidence for the learner player and curriculum editor.
 - Zest: an original Watch–Try–Test software-practice demonstration using a fictional service-desk workflow. It is separate from completed client training and is implemented as a web interaction, not a Storyline export.
 - SSTC: a digital-skills programme in development. The interactive sequence and downloadable curriculum are illustrative development samples, not a final syllabus or record of delivered training.
+
+Course previews live in `src/courseSnippets.ts` and `src/CoursePreview.tsx`. Barakaz adapts its public product-listing guide into lesson format; Shazmeen reconstructs the source-reviewed player with clearly labelled sample lesson text. Zest uses the original working software simulation; SSTC shows draft digital-skills lesson content. These are interactive portfolio previews, not recordings of enrolled courses. Progress is held in component state and is cleared on leaving/reloading the page.
 
 The site distinguishes client delivery, source-reviewed implementation and original demonstrations. It makes no unverified claims about measured learning impact. Project narrative and links live in `src/projects.ts`; the draft curriculum is in `src/curriculum.ts`.
 
@@ -55,6 +58,6 @@ Shazmeen source evidence links point to the public `CoursePlayer.tsx` and `Cours
 
 ## Verification
 
-`npm test` covers guided and independent procedural practice, corrective feedback, progression, reset, the existing learning check’s mixed-result score and restart, and curriculum-module selection. `npm run build` checks TypeScript and builds the production bundle. PDF checks confirm page count, working links and visual layout.
+`npm test` covers course-preview navigation, completion and undo, example-response reset, evidence labels, the embedded software simulation, guided and independent procedural practice, corrective feedback, progression, reset, the existing learning check’s mixed-result score and restart, and curriculum-module selection. `npm run build` checks TypeScript and builds the production bundle. PDF checks confirm page count, working links and visual layout.
 
 Browser review covers desktop and narrow layouts, project routes, navigation, downloads, logos and interactive activities. Temporary responsive-review fixtures are excluded from production. Canonical metadata, a sharing image, robots rules and a sitemap are included.

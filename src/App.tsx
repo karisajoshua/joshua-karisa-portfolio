@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Arrow, Header, Reveal } from "./components";
 import { LearningLab } from "./LearningLab";
 import { projects, type Project } from "./projects";
 import { CaseStudy } from "./CaseStudy";
+import { CourseThumbnail } from "./CoursePreview";
+import { courseSnippets } from "./courseSnippets";
 import { toolkit } from "./toolkit";
 
 const method = [
@@ -18,37 +20,15 @@ function ProjectPreview({ project }: { project: Project }) {
     <figure className={`project-preview preview-${project.id}`}>
       <a
         className="preview-link"
-        href={`/work/${project.id}`}
-        aria-label={`View ${project.name} case study`}
+        href={`/work/${project.id}#inside-course`}
+        aria-label={`Explore inside the ${project.name} course preview`}
       >
-        <div className="browser-frame">
-          <div className="browser-bar" aria-hidden="true">
-            <span className="browser-dots">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span>
-              {project.id === "barakaz"
-                ? "barakaz.com"
-                : "shazmeenbank.com / courses"}
-            </span>
-            <span>↗</span>
-          </div>
-          <img
-            src={project.image}
-            alt={project.imageAlt}
-            width="1348"
-            height="926"
-            loading="lazy"
-            decoding="async"
-          />
-        </div>
+        <CourseThumbnail projectId={project.id} />
         <span className="preview-open" aria-hidden="true">
           <Arrow direction="up" />
         </span>
       </a>
-      <figcaption>{project.imageCaption}</figcaption>
+      <figcaption>{courseSnippets[project.id].label}</figcaption>
     </figure>
   );
 }
@@ -162,6 +142,7 @@ function Home() {
             <div className="notes-grid">
               {projects.slice(2).map((project) => (
                 <a key={project.id} href={`/work/${project.id}`}>
+                  <CourseThumbnail projectId={project.id} />
                   <span className="label">{project.status.toUpperCase()}</span>
                   <h3>
                     {project.name}
@@ -435,6 +416,10 @@ function Home() {
 export function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   const project = projects.find((item) => path === `/work/${item.id}`);
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [path]);
   useEffect(() => {
     document.title = project
       ? `${project.name} | Joshua Karisa`
