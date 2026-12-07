@@ -122,7 +122,7 @@ export function SoftwarePractice() {
             )
           )}
           {passed && (
-            <p className="practice-success" role="status">
+            <p className="practice-success">
               {mode === "try"
                 ? "Guided practice complete. Try the same task independently."
                 : "3 of 3 fields correct. You categorised, prioritised and assigned the request correctly."}
@@ -142,7 +142,7 @@ export function SoftwarePractice() {
           </div>
           <p className="workspace-reference">Practice request #001</p>
           {fields.map((field, index) => (
-            <label
+            <div
               key={field.key}
               className={
                 mode !== "test" && step === index && !passed
@@ -150,8 +150,9 @@ export function SoftwarePractice() {
                   : "practice-field"
               }
             >
-              <span>{field.label}</span>
+              <label htmlFor={`practice-${field.key}`}>{field.label}</label>
               <select
+                id={`practice-${field.key}`}
                 value={
                   mode === "watch"
                     ? index <= step
@@ -177,10 +178,16 @@ export function SoftwarePractice() {
                   <option key={value}>{value}</option>
                 ))}
               </select>
-            </label>
+            </div>
           ))}
-          <div className="practice-feedback" role="status" aria-live="polite">
-            {message}
+          <div
+            className={`practice-feedback ${passed ? "is-success" : ""}`}
+            role="status"
+            aria-live="polite"
+          >
+            {passed
+              ? "Request check complete: all three routing decisions are correct."
+              : message}
           </div>
           {mode === "watch" ? (
             <button

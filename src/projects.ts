@@ -177,7 +177,7 @@ export const projects: Project[] = [
     role: "Instructional design, interaction design & frontend development",
     status: "Portfolio demonstration",
     context:
-      "The original Zest case-study direction proposed a Watch–Try–Test simulation. This independent demonstration makes that learning pattern tangible through a small fictional workflow: categorise, prioritise and assign a service request.",
+      "Software workflows benefit from seeing a procedure, practising with support and completing the task independently. This original demonstration uses a small fictional workflow: categorise, prioritise and assign a service request.",
     result:
       "Recruiters can inspect the complete learning interaction: a worked example, guided practice with targeted feedback, and an independent task check. Client training outcomes are not inferred from this demonstration.",
     decisions: [
@@ -217,7 +217,7 @@ export const projects: Project[] = [
     delivery:
       "Programme and course materials are in development. The sample below illustrates a possible learning sequence.",
     evidence:
-      "SSTC’s digital-skills materials are still under development, as confirmed by Joshua. The interactive sequence and downloadable sample are original development examples, not a final syllabus or evidence of delivered training.",
+      "SSTC’s digital-skills materials are still under development. The interactive sequence and downloadable sample are original development examples, not a final syllabus or evidence of delivered training.",
     role: "Digital-skills curriculum and learning-material development",
     status: "In development",
     context:

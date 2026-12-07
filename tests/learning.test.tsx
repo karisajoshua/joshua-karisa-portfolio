@@ -83,6 +83,11 @@ describe("procedural software practice", () => {
     await user.click(screen.getByRole("button", { name: "Check request" }));
     expect(screen.getByText(/3 of 3 fields correct/)).toBeTruthy();
     expect(
+      screen.getByText(
+        /Request check complete: all three routing decisions are correct/,
+      ),
+    ).toBeTruthy();
+    expect(
       (screen.getByLabelText("Request category") as HTMLSelectElement).disabled,
     ).toBe(true);
     await user.click(screen.getByRole("button", { name: "Start again" }));

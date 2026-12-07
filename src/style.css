@@ -2244,7 +2244,7 @@ figcaption {
   display: block;
   margin-top: 22px;
 }
-.practice-field > span {
+.practice-field > label {
   display: block;
   font-size: 11px;
   color: var(--ink);
@@ -2284,6 +2284,9 @@ select:focus-visible {
 }
 .practice-feedback:empty {
   display: none;
+}
+.practice-feedback.is-success {
+  color: var(--green);
 }
 .practice-workspace .button {
   margin-top: 24px;
