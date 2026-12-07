@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Arrow, Header, Reveal } from "./components";
 import { LearningLab } from "./LearningLab";
 import { projects, type Project } from "./projects";
@@ -416,6 +416,10 @@ function Home() {
 export function App() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
   const project = projects.find((item) => path === `/work/${item.id}`);
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: "instant", block: "start" });
+  }, [path]);
   useEffect(() => {
     document.title = project
       ? `${project.name} | Joshua Karisa`

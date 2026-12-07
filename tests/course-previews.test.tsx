@@ -1,9 +1,14 @@
-import { afterEach, expect, it } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CoursePreview, CourseThumbnail } from "../src/CoursePreview";
+import { App } from "../src/App";
 import { courseSnippets } from "../src/courseSnippets";
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  window.history.replaceState(null, "", "/");
+  vi.restoreAllMocks();
+});
 
 it("lets a learner navigate, track completion and undo a completed lesson", async () => {
   const user = userEvent.setup();
@@ -99,3 +104,22 @@ it.each(Object.keys(courseSnippets))(
     expect(screen.queryByRole("button")).toBeNull();
   },
 );
+
+it("lands a direct course-preview link at the rendered lesson section", () => {
+  const scroll = vi.fn();
+  const original = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = scroll;
+  try {
+    window.history.replaceState(null, "", "/work/barakaz#inside-course");
+    render(<App />);
+    expect(scroll).toHaveBeenCalledWith({
+      behavior: "instant",
+      block: "start",
+    });
+    expect(scroll.mock.instances[0]).toBe(
+      document.getElementById("inside-course"),
+    );
+  } finally {
+    Element.prototype.scrollIntoView = original;
+  }
+});
