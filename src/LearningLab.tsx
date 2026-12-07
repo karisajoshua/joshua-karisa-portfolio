@@ -145,7 +145,11 @@ export function LearningLab() {
                     </span>
                     {answer}
                     <span className="answer-mark" aria-hidden="true">
-                      {choice === index ? "✓" : ""}
+                      {choice === index
+                        ? index === item.correct
+                          ? "✓"
+                          : "×"
+                        : ""}
                     </span>
                   </button>
                 ))}
@@ -163,8 +167,11 @@ export function LearningLab() {
                     <strong>
                       {choice === item.correct
                         ? "That’s right. "
-                        : "A useful distinction. "}
+                        : "Not quite. "}
                     </strong>
+                    {choice !== item.correct && (
+                      <>The best choice is “{item.answers[item.correct]}”. </>
+                    )}
                     {item.explanation}
                   </>
                 )}
