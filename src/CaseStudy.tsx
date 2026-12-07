@@ -1,5 +1,5 @@
 import { Arrow, Reveal } from "./components";
-import { SoftwarePractice } from "./SoftwarePractice";
+import { CoursePreview } from "./CoursePreview";
 import { CurriculumPreview } from "./CurriculumPreview";
 import { projects, type Project } from "./projects";
 
@@ -55,6 +55,7 @@ export function CaseStudy({ project }: { project: Project }) {
           <p className="case-lead">{project.description}</p>
         </Reveal>
         <nav className="case-section-nav" aria-label="Case study sections">
+          <a href="#inside-course">Inside the course</a>
           <a href="#overview">Overview</a>
           <a href="#design">Design decisions</a>
           <a href="#evidence">
@@ -77,6 +78,24 @@ export function CaseStudy({ project }: { project: Project }) {
             <dd>{project.approach}</dd>
           </div>
         </dl>
+      </section>
+      <section
+        id="inside-course"
+        className="container case-course-section"
+        aria-labelledby="inside-course-title"
+      >
+        <div className="course-section-heading">
+          <div>
+            <p className="eyebrow">A LOOK INSIDE</p>
+            <h2 id="inside-course-title">See the learning in action.</h2>
+          </div>
+          <p>
+            Open a lesson. Explore the activity.
+            <br />
+            See the experience from the learner’s side.
+          </p>
+        </div>
+        <CoursePreview key={project.id} projectId={project.id} />
       </section>
       <section id="overview" className="container case-section case-overview">
         <p className="eyebrow">01 / THE CHALLENGE</p>
@@ -179,7 +198,21 @@ export function CaseStudy({ project }: { project: Project }) {
             </div>
           </>
         )}
-        {project.id === "zest" && <SoftwarePractice />}
+        {project.id === "zest" && (
+          <div className="case-editorial">
+            <h2>Support that fades as confidence grows.</h2>
+            <div>
+              <p>
+                The course preview begins with a short briefing, then opens the
+                working simulation. Learners can watch the task, practise with
+                prompts and check all three decisions independently.
+              </p>
+              <a className="text-link" href="#inside-course">
+                Try the course preview <Arrow direction="up" />
+              </a>
+            </div>
+          </div>
+        )}
         {project.id === "sstc" && <CurriculumPreview />}
         {project.links.length > 0 && (
           <div className="case-source-links">
