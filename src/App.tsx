@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Arrow, Header, Reveal } from "./components";
 import { LearningLab } from "./LearningLab";
 import { projects, type Project } from "./projects";
+import { toolkit } from "./toolkit";
 
 const method = [
   ["Analyse", "Understand the people, the task and the performance gap."],
@@ -9,14 +10,6 @@ const method = [
   ["Develop", "Build clear, accessible content and purposeful interactions."],
   ["Implement", "Put learning into context and support its delivery."],
   ["Evaluate", "Gather feedback and refine the learning experience."],
-];
-const toolkit = [
-  ["Learning design", "Needs analysis · ADDIE · Curriculum architecture"],
-  ["Authoring & media", "Articulate Storyline 360 · Camtasia"],
-  ["Learning technology", "Custom learning platforms · SCORM · xAPI"],
-  ["Design & development", "Figma · Canva · React · TypeScript"],
-  ["AI & automation", "ChatGPT · Claude · n8n"],
-  ["Data & documentation", "Python · SQL · Markdown · GitHub"],
 ];
 
 function ProjectPreview({ project }: { project: Project }) {
@@ -343,10 +336,37 @@ function Home() {
             </h2>
           </Reveal>
           <dl className="toolkit-grid">
-            {toolkit.map(([name, detail]) => (
+            {toolkit.map(({ name, detail, tools }) => (
               <div key={name}>
                 <dt>{name}</dt>
-                <dd>{detail}</dd>
+                <dd>
+                  {tools ? (
+                    <ul className="toolkit-brands">
+                      {tools.map((tool) => (
+                        <li className="tool-brand" key={tool.name}>
+                          {tool.logo && (
+                            <img
+                              className={
+                                tool.wide
+                                  ? "tool-logo tool-logo-wide"
+                                  : "tool-logo"
+                              }
+                              src={`/logos/${tool.logo}`}
+                              alt={tool.wide ? "Articulate" : ""}
+                              width={tool.wide ? 88 : 26}
+                              height="26"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          )}
+                          <span>{tool.name}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    detail
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

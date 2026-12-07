@@ -984,6 +984,33 @@ figcaption {
   color: var(--muted);
   margin-top: 9px;
 }
+.toolkit-brands {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 20px;
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+}
+.tool-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 30px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.tool-logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex: none;
+}
+.tool-logo-wide {
+  width: 88px;
+}
 .contact-section {
   background: var(--teal);
   color: var(--cream);
