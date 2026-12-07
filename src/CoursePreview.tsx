@@ -83,9 +83,10 @@ export function CoursePreview({ projectId }: { projectId: string }) {
     setSelected(index);
     setShowAnswer(false);
     // Allow the updated lesson to render before moving keyboard focus into it.
-    requestAnimationFrame(() =>
-      heading.current?.focus({ preventScroll: true }),
-    );
+    requestAnimationFrame(() => {
+      heading.current?.focus({ preventScroll: true });
+      heading.current?.scrollIntoView({ behavior: "auto", block: "nearest" });
+    });
   }
   function toggleComplete() {
     setCompleted((previous) =>

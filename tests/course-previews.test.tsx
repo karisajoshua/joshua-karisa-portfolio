@@ -1,13 +1,18 @@
-import { afterEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CoursePreview, CourseThumbnail } from "../src/CoursePreview";
 import { App } from "../src/App";
 import { courseSnippets } from "../src/courseSnippets";
+const originalScrollIntoView = Element.prototype.scrollIntoView;
+beforeEach(() => {
+  Element.prototype.scrollIntoView = vi.fn();
+});
 afterEach(() => {
   cleanup();
   window.history.replaceState(null, "", "/");
   vi.restoreAllMocks();
+  Element.prototype.scrollIntoView = originalScrollIntoView;
 });
 
 it("lets a learner navigate, track completion and undo a completed lesson", async () => {
