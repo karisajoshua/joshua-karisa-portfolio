@@ -3423,3 +3423,30 @@ select:focus-visible {
 @media(max-width:460px){.recruiter-proof{gap:8px;}.recruiter-proof > a{padding:7px;}.recruiter-proof img{aspect-ratio:1.65;}}
 
 .toolkit-detail {margin:0 0 10px;color:#415650;font-size:11px;}
+
+/* Selected Work has one choice per project; the portfolio palette stays outside the course. */
+.selected-work-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,28px);}
+.selected-work-card {display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #c9d8d1;border-radius:12px;background:#fff;color:#142f2e;text-decoration:none;transition:border-color .18s ease;}
+.selected-work-card:hover {border-color:#176d56;}
+.selected-work-card:focus-visible {outline:2px solid #176d56;outline-offset:3px;}
+.selected-work-visual {height:clamp(145px,17vw,212px);overflow:hidden;background:#eef1ed;border-bottom:1px solid #dce5df;}
+.selected-work-visual > img {width:100%;height:100%;display:block;object-fit:cover;object-position:top;}
+.selected-work-visual .course-thumbnail {margin:12px 16px 0;transform:none;}
+.selected-work-copy {display:flex;flex-direction:column;align-items:flex-start;flex:1;gap:8px;padding:clamp(15px,3vw,28px);}
+.selected-work-copy > .label {color:#345e55;}
+.selected-work-copy h3 {font-size:clamp(20px,2.6vw,30px);line-height:1.2;}
+.selected-work-copy p {margin-bottom:7px;font-size:clamp(13px,1.5vw,15px);line-height:1.5;}
+.selected-work-action {display:inline-flex;align-items:center;gap:8px;margin-top:auto;color:#17604e;font-size:13px;font-weight:700;}
+@media(max-width:580px){.selected-work-grid{grid-template-columns:minmax(0,1fr);}.selected-work-visual{height:150px;}}
+@media(prefers-reduced-motion:reduce){.selected-work-card{transition:none;}}
+/* Barakaz brand: black and orange, as specified by the project owner. */
+.course-theme-barakaz {--course-accent:#a52b00;--course-dark:#181818;--course-tint:#fff0e9;}
+.course-theme-barakaz .course-platform-bar,.course-theme-barakaz .brand-thumb-bar {background:#171717;color:#fff;border-color:#313131;}
+.course-theme-barakaz .course-platform-bar > span,.course-theme-barakaz .course-platform-bar svg {color:#ff855b;}
+.course-theme-barakaz .course-player-body {grid-template-columns:minmax(190px,.9fr) minmax(0,2.5fr);}
+.course-theme-barakaz .course-sidebar {background:#fff8f4;}
+.course-theme-barakaz .course-sidebar button:hover {background:#ffe9df;}
+.course-theme-barakaz .academy-evidence a {color:#a52b00;}
+.course-theme-barakaz .course-complete {background:#ff521f;color:#191919;border-color:#e84413;}
+.lesson-poster-barakaz .lesson-poster-art {background:linear-gradient(120deg,#151515 45%,#542015 85%,#8e2f14);}
+@media(max-width:680px){.course-theme-barakaz .course-player-body{grid-template-columns:minmax(0,1fr);}}

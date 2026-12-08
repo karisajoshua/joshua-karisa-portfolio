@@ -132,13 +132,13 @@ it("lands a direct course-preview link at the rendered lesson section", () => {
 it("uses separate branded layouts and non-downloadable workbook", async () => {
   const user = userEvent.setup();
   const { unmount } = render(<CoursePreview projectId="barakaz" />);
-  const outline = screen.getByRole("complementary", { name: "Guide overview" });
-  await user.click(within(outline).getByRole("button", { name: "Build the listing" }));
+  const outline = screen.getByRole("navigation", { name: "Preview course lessons" });
+  await user.click(within(outline).getByRole("button", { name: /Build the listing/ }));
   expect(screen.getByRole("heading", { name: "One listing. Six clear steps." })).toBeTruthy();
   expect(screen.getByRole("link", { name: /original Vendor Academy guide/ }).getAttribute("href")).toContain("/vendors/product-listing-tutorial");
   unmount();
   render(<CoursePreview projectId="shazmeen" />);
-  expect(screen.getByText(/Private course video/)).toBeTruthy();
+  expect(screen.getByText(/Enrolled course media is private/)).toBeTruthy();
   expect(screen.getByText("Lesson workbook")).toBeTruthy();
   expect(screen.queryByRole("link", { name: /workbook/i })).toBeNull();
   await user.click(screen.getByRole("button", { name: "Next lesson" }));

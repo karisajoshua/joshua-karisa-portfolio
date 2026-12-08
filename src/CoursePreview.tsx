@@ -30,7 +30,7 @@ export function CourseThumbnail({ projectId }: { projectId: string }) {
         <div className="brand-thumb-bar"><BookIcon />{academy ? "Barakaz Vendor Academy" : lab ? "SSTC / Digital Skills Lab" : "Shazmeen Bank / My Courses"}</div>
         <div className="brand-thumb-grid">
           <div><b>{academy ? "Vendor guides" : lab ? "Project steps" : "Course content"}</b>{course.lessons.map((lesson) => <span key={lesson.title}>{lesson.title}</span>)}</div>
-          <div>{!academy && <div className="brand-thumb-media">▶</div>}<strong>{academy ? "Step-by-step product listing" : course.title}</strong><span>{academy ? "Before starting  ·  Listing workflow  ·  Quality assurance" : "Lesson player  ·  Workbook  ·  Progress"}</span></div>
+          <div>{!academy && <div className="brand-thumb-media"><BookIcon /></div>}<strong>{academy ? "Step-by-step product listing" : course.title}</strong><span>{academy ? "Before starting  ·  Listing workflow  ·  Quality assurance" : "Lesson player  ·  Workbook  ·  Progress"}</span></div>
         </div>
       </div>
     );
@@ -138,7 +138,7 @@ export function CoursePreview({ projectId }: { projectId: string }) {
         </div>
         <div className="course-player-body">
           <nav className="course-sidebar" aria-label="Preview course lessons">
-            <p className="label">{academy ? "VENDOR GUIDES" : "COURSE CONTENT"}</p>
+            <p className="label">{academy ? "3 LESSONS IN THIS COURSE" : "COURSE CONTENT"}</p>
             <p className="course-module">{course.module}</p>
             <ol>
               {course.lessons.map((item, index) => (
@@ -188,10 +188,10 @@ export function CoursePreview({ projectId }: { projectId: string }) {
             {(shazmeen || projectId === "sstc" || (academy && selected === 1)) && (
               <figure className={`lesson-poster lesson-poster-${projectId}`}>
                 <div className="lesson-poster-art">
-                  <span className="lesson-poster-icon" aria-hidden="true">▷</span>
-                  <div><span className="label">VIDEO THUMBNAIL · NOT PLAYABLE</span><strong>{academy ? "Product listing walkthrough" : lesson.title}</strong></div>
+                  <span className="lesson-poster-icon" aria-hidden="true"><BookIcon /></span>
+                  <div><span className="label">LESSON PREVIEW</span><strong>{academy ? "Product listing walkthrough" : lesson.title}</strong></div>
                 </div>
-                <figcaption>{shazmeen ? "Private course video. The poster shows where media appears in the learner player." : academy ? "Walkthrough placement shown for the public guide adaptation." : "Illustrative video placement for this module in development."}</figcaption>
+                <figcaption>{shazmeen ? "Video shown for illustration only. Enrolled course media is private." : academy ? "Video placement shown for illustration only." : "Video shown for illustration only. This module is in development."}</figcaption>
               </figure>
             )}
             {lesson.steps && (
@@ -267,7 +267,6 @@ export function CoursePreview({ projectId }: { projectId: string }) {
               )}
             </div>
           </div>
-          {academy && <aside className="academy-outline" aria-label="Guide overview"><strong>IN THIS GUIDE</strong>{course.lessons.map((item, index) => <button key={item.title} type="button" aria-pressed={index === selected} onClick={() => selectLesson(index)}>{item.title}</button>)}</aside>}
         </div>
       </div>
       <p className="course-preview-note">{course.note}</p>

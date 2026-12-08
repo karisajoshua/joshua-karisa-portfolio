@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect } from "react";
 import { Arrow, Header, Reveal } from "./components";
 import { LearningLab } from "./LearningLab";
-import { projects, type Project } from "./projects";
+import { projects } from "./projects";
 import { CaseStudy } from "./CaseStudy";
 import { CourseThumbnail } from "./CoursePreview";
-import { courseSnippets } from "./courseSnippets";
 import { toolkit } from "./toolkit";
 
 const method = [
@@ -15,23 +14,17 @@ const method = [
   ["Evaluate", "Gather feedback and refine the learning experience."],
 ];
 
-function ProjectPreview({ project }: { project: Project }) {
-  return (
-    <figure className={`project-preview preview-${project.id}`}>
-      <a
-        className="preview-link"
-        href={`/work/${project.id}#inside-course`}
-        aria-label={`Explore inside the ${project.name} course preview`}
-      >
-        <CourseThumbnail projectId={project.id} />
-        <span className="preview-open" aria-hidden="true">
-          <Arrow direction="up" />
-        </span>
-      </a>
-      <figcaption>{courseSnippets[project.id].label}</figcaption>
-    </figure>
-  );
-}
+const featuredVisuals: Record<string, { src: string; alt: string }> = {
+  barakaz: { src: "/images/barakaz-listing-guide.webp", alt: "Public Barakaz Vendor Academy product-listing guide" },
+  shazmeen: { src: "/images/shazmeen-courses.webp", alt: "Public Shazmeen Bank course catalogue" },
+};
+
+const workSummaries: Record<string, string> = {
+  barakaz: "I built a vendor guide and trained the Canadian operations team.",
+  shazmeen: "I built the course player and the tools to organise lessons and resources.",
+  zest: "I built a hands-on software simulation with guided practice and feedback.",
+  sstc: "I’m developing a smartphone-first curriculum built around practical projects.",
+};
 
 function Home() {
   return (
@@ -94,75 +87,31 @@ function Home() {
         aria-labelledby="work-title"
       >
         <div className="container">
-          <Reveal className="section-heading">
+          <Reveal className="section-heading selected-work-heading">
             <div>
               <p className="eyebrow">01 / SELECTED WORK</p>
-              <h2 id="work-title">
-                Real systems.
-                <br />
-                <span>Meaningful learning.</span>
-              </h2>
+              <h2 id="work-title">How I turn software into learning.</h2>
             </div>
-            <p>
-              From team onboarding to digital courses.
-              <br />A closer look at the thinking and the work.
-            </p>
+            <p>Start with Barakaz to see how I teach a real software task.</p>
           </Reveal>
-          <div className="recruiter-proof">
-            <a href="/work/barakaz#inside-course">
-              <img src="/images/barakaz-listing-guide.webp" alt="Public Barakaz Vendor Academy product-listing guide" loading="lazy" />
-              <span>BARAKAZ · PUBLIC VENDOR GUIDE</span><strong>Explore a real onboarding workflow <Arrow direction="up" /></strong>
-            </a>
-            <a href="/work/shazmeen#inside-course">
-              <img src="/images/shazmeen-courses.webp" alt="Public Shazmeen Bank catalogue showing the attachment masterclass" loading="lazy" />
-              <span>SHAZMEEN BANK · PUBLIC COURSE CATALOGUE</span><strong>Explore the learner-player reconstruction <Arrow direction="up" /></strong>
-            </a>
+          <div className="selected-work-grid">
+            {projects.map((project) => {
+              const visual = featuredVisuals[project.id];
+              return (
+                <a className="selected-work-card" href={`/work/${project.id}#inside-course`} key={project.id}>
+                  <div className="selected-work-visual">
+                    {visual ? <img src={visual.src} alt={visual.alt} loading="lazy" /> : <CourseThumbnail projectId={project.id} />}
+                  </div>
+                  <div className="selected-work-copy">
+                    <span className="label">{project.status}</span>
+                    <h3>{project.name}</h3>
+                    <p>{workSummaries[project.id]}</p>
+                    <span className="selected-work-action">Open learning preview <Arrow direction="up" /></span>
+                  </div>
+                </a>
+              );
+            })}
           </div>
-          {projects.slice(0, 2).map((project, index) => (
-            <Reveal
-              key={project.id}
-              className={`project-feature feature-${project.id}`}
-            >
-              <ProjectPreview project={project} />
-              <div className="project-copy">
-                <p className="project-number">
-                  0{index + 1}
-                  <span>{project.name}</span>
-                </p>
-                <p className="label project-category">{project.category}</p>
-                <h3>{project.title}</h3>
-                <p className="project-description">{project.description}</p>
-                <div className="project-role">
-                  <span className="label">MY CONTRIBUTION</span>
-                  <p>{project.role}</p>
-                </div>
-                <a className="text-link" href={`/work/${project.id}`}>
-                  Explore case study <Arrow direction="up" />
-                </a>
-              </div>
-            </Reveal>
-          ))}
-          <details className="project-notes">
-            <summary>
-              More learning work <span>Zest Insurance Agency · SSTC</span>
-              <span className="details-plus" aria-hidden="true">
-                +
-              </span>
-            </summary>
-            <div className="notes-grid">
-              {projects.slice(2).map((project) => (
-                <a key={project.id} href={`/work/${project.id}`}>
-                  <CourseThumbnail projectId={project.id} />
-                  <span className="label">{project.status.toUpperCase()}</span>
-                  <h3>
-                    {project.name}
-                    <Arrow direction="up" />
-                  </h3>
-                  <p>{project.description}</p>
-                </a>
-              ))}
-            </div>
-          </details>
         </div>
       </section>
 
