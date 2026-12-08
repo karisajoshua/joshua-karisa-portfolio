@@ -3326,3 +3326,76 @@ select:focus-visible {
     transform: none;
   }
 }
+
+/* The two client previews intentionally use their source platforms' visual systems. */
+.course-theme-barakaz { --course-accent:#176d56; --course-dark:#164f40; --course-tint:#e9f6ef; }
+.course-theme-shazmeen { --course-accent:#b50048; --course-dark:#18181b; --course-tint:#fff0f5; }
+.course-platform-bar,.brand-thumb-bar {display:flex;align-items:center;gap:10px;padding:12px 24px;font-size:14px;color:#172725;background:white;border-bottom:1px solid #e1e6e4;}
+.course-platform-bar svg,.brand-thumb-bar svg {color:var(--course-accent);flex-shrink:0;}
+.course-platform-bar > span {margin-left:auto;color:#535c63;font-size:12px;text-align:right;}
+.branded-course {font-family:Inter,system-ui,sans-serif;}
+.branded-course .course-player-header {background:#fff;color:#171b20;border-bottom:1px solid #e1e6e4;align-items:end;}
+.branded-course .course-player-header h3 {color:#171b20;font-size:clamp(22px,3vw,32px);font-family:inherit;}
+.branded-course .course-player-header p {color:var(--course-accent);opacity:1;font-weight:650;font-size:11px;letter-spacing:.04em;}
+.branded-course .course-progress span {color:#515860;}
+.branded-course .course-progress progress,.branded-course .course-progress progress::-webkit-progress-bar {background:#e1e6e4;}
+.branded-course .course-progress progress::-webkit-progress-value {background:var(--course-accent);}
+.branded-course .course-progress progress::-moz-progress-bar {background:var(--course-accent);}
+.branded-course .course-lesson h4 {font-family:inherit;letter-spacing:-.035em;}
+.branded-course .course-intro,.branded-course .course-steps li p {font-size:14px;}
+.branded-course .course-sidebar button {font-size:13px;}
+.branded-course button:focus-visible,.branded-course a:focus-visible {outline:2px solid var(--course-accent);outline-offset:-2px;}
+.course-theme-barakaz .course-player-body {grid-template-columns:minmax(185px,.8fr) minmax(0,2.6fr) minmax(145px,.65fr);}
+.course-theme-barakaz .course-sidebar {background:#fafbf9;}
+.course-theme-barakaz .course-lesson {padding-inline:clamp(20px,3vw,42px);}
+.academy-outline {margin:30px 15px 24px 0;padding:4px 12px 4px 16px;border-left:1px solid #dce5de;align-self:start;display:grid;gap:10px;color:#374a41;}
+.academy-outline strong {font-size:10px;letter-spacing:.07em;}
+.academy-outline button {border:0;background:none;text-align:left;color:#40574b;font:inherit;font-size:12px;min-height:32px;}
+.academy-outline button[aria-pressed="true"],.academy-evidence a {color:#176d56;font-weight:650;}
+.academy-evidence {margin-top:24px;font-size:13px;}
+.academy-evidence a {text-decoration:underline;text-underline-offset:3px;}
+.course-theme-shazmeen .course-player-body {grid-template-columns:minmax(180px,.95fr) minmax(0,2.6fr);gap:16px;padding:16px;background:#f7f7fa;align-items:start;}
+.course-theme-shazmeen .course-sidebar,.course-theme-shazmeen .course-lesson {background:white;border:1px solid #e3e3e9;border-radius:9px;overflow:hidden;}
+.course-theme-shazmeen .course-sidebar {padding-top:0;}
+.course-theme-shazmeen .course-sidebar > .label {background:#18181b;color:#fff;margin:0 0 16px;padding:14px;font-size:10px;}
+.course-theme-shazmeen .course-lesson {padding:clamp(16px,3vw,30px);}
+.shazmeen-player-stage {display:grid;place-content:center;justify-items:center;text-align:center;gap:7px;min-height:145px;aspect-ratio:2.35;background:radial-gradient(ellipse at 45% 80%,#3b2130,#17171c 65%);color:white;border-radius:8px;padding:14px;margin:20px 0;}
+.shazmeen-player-stage > span {display:grid;place-items:center;border:1px solid #ff85b4;border-radius:50%;width:38px;height:38px;color:#ff85b4;font-size:22px;}
+.shazmeen-player-stage small {font-size:11px;color:#e9dce5;}
+.shazmeen-resources {margin:24px 0 0;padding-top:16px;border-top:1px solid #e4e4e9;font-size:14px;}
+.shazmeen-resources a {display:flex;align-items:center;gap:10px;min-height:44px;padding:10px;margin-top:8px;border:1px solid #e4e4e9;border-radius:7px;color:#9b003d;}
+.shazmeen-resources a span {margin-left:auto;}
+.branded-thumb {height:auto;min-height:145px;background:#fff;}
+.brand-thumb-bar {padding:8px 10px;font-size:9px;font-weight:680;}
+.brand-thumb-bar svg {width:13px;height:13px;}
+.brand-thumb-grid {display:grid;grid-template-columns:38% minmax(0,1fr);min-height:120px;color:#202429;text-align:left;}
+.brand-thumb-grid > div {display:grid;align-content:start;gap:5px;padding:9px;min-width:0;}
+.brand-thumb-grid > div:first-child {background:#f5f7f7;border-right:1px solid #e5e8e8;}
+.brand-thumb-grid b,.brand-thumb-grid span {font-size:8px;line-height:1.3;}
+.brand-thumb-grid strong {font-size:12px;line-height:1.2;}
+.brand-thumb-grid > div:first-child span:first-of-type {color:var(--course-accent);font-weight:700;}
+.brand-thumb-media {display:grid;place-items:center;background:#1d1821;color:#ff94bc;border-radius:4px;min-height:34px;font-size:11px;}
+.course-theme-shazmeen .brand-thumb-grid > div:first-child b {background:#18181b;color:#fff;padding:4px;}
+@media (max-width:960px) {
+ .course-theme-barakaz .course-player-body {grid-template-columns:190px minmax(0,1fr);}
+ .academy-outline {display:none;}
+}
+@media (max-width:680px) {
+ .course-platform-bar {padding-inline:12px;font-size:12px;}
+ .course-platform-bar > span {font-size:10px;}
+ .course-theme-barakaz .course-player-body,.course-theme-shazmeen .course-player-body {grid-template-columns:minmax(0,1fr);}
+ .course-theme-shazmeen .course-player-body {padding:8px;gap:8px;}
+ .branded-course .course-player-header {align-items:start;}
+ .branded-course .course-sidebar button {font-size:11px;}
+ .branded-course .course-sidebar ol {grid-template-columns:repeat(3,minmax(0,1fr));}
+ .branded-course .course-sidebar li {min-width:0;}
+ .branded-course .course-sidebar .course-session-note {display:none;}
+ .course-theme-shazmeen .course-sidebar {padding-bottom:0;}
+ .course-theme-shazmeen .course-sidebar > .label {margin-bottom:8px;padding:8px 12px;}
+}
+.shazmeen-player-stage {display:block;aspect-ratio:auto;}
+.shazmeen-player-stage summary {list-style:none;min-height:120px;display:grid;place-content:center;justify-items:center;gap:7px;cursor:pointer;}
+.shazmeen-player-stage summary::-webkit-details-marker {display:none;}
+.shazmeen-player-stage summary > span {display:grid;place-items:center;border:1px solid #ff85b4;border-radius:50%;width:38px;height:38px;color:#ff85b4;font-size:22px;}
+.shazmeen-player-stage summary:focus-visible {outline:2px solid #ff85b4;outline-offset:2px;}
+.shazmeen-player-stage > p {color:#fff5f9;margin:0 auto;padding:10px 8px 14px;max-width:400px;font-size:14px;}

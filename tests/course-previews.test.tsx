@@ -23,7 +23,7 @@ it("lets a learner navigate, track completion and undo a completed lesson", asyn
   });
   expect(
     within(nav)
-      .getByRole("button", { name: /Choose your learning goal/ })
+      .getByRole("button", { name: /Recognise the pattern/ })
       .getAttribute("aria-current"),
   ).toBe("step");
   await user.click(
@@ -32,16 +32,16 @@ it("lets a learner navigate, track completion and undo a completed lesson", asyn
   expect(screen.getByRole("progressbar").getAttribute("value")).toBe("33");
   await user.click(screen.getByRole("button", { name: "Next lesson" }));
   expect(
-    screen.getByRole("heading", { name: "Make the goal observable." }),
+    screen.getByRole("heading", { name: "Ask for what you need without guessing their intent." }),
   ).toBeTruthy();
   await user.click(
     screen.getByRole("button", { name: "Compare with an example" }),
   );
-  expect(screen.getByText(/Create a one-page audience profile/).hidden).toBe(
+  expect(screen.getByText(/I noticed we paused the conversation/).hidden).toBe(
     false,
   );
   await user.click(
-    within(nav).getByRole("button", { name: /Choose your learning goal/ }),
+    within(nav).getByRole("button", { name: /Recognise the pattern/ }),
   );
   await user.click(screen.getByRole("button", { name: "Lesson complete" }));
   expect(screen.getByRole("progressbar").getAttribute("value")).toBe("0");
@@ -127,4 +127,21 @@ it("lands a direct course-preview link at the rendered lesson section", () => {
   } finally {
     Element.prototype.scrollIntoView = original;
   }
+});
+
+it("uses separate branded layouts and a lesson-specific workbook", async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<CoursePreview projectId="barakaz" />);
+  const outline = screen.getByRole("complementary", { name: "Guide overview" });
+  await user.click(within(outline).getByRole("button", { name: "Build the listing" }));
+  expect(screen.getByRole("heading", { name: "One listing. Six clear steps." })).toBeTruthy();
+  expect(screen.getByRole("link", { name: /original Vendor Academy guide/ }).getAttribute("href")).toContain("/vendors/product-listing-tutorial");
+  unmount();
+  render(<CoursePreview projectId="shazmeen" />);
+  expect(screen.getByText("Text preview. Enrolled videos aren’t included.")).toBeTruthy();
+  const workbook = () => screen.getByRole("link", { name: /sample workbook/i });
+  expect(workbook().getAttribute("download")).toBe("shazmeen-sample-workbook-1.txt");
+  await user.click(screen.getByRole("button", { name: "Next lesson" }));
+  expect(workbook().getAttribute("download")).toBe("shazmeen-sample-workbook-2.txt");
+  expect(decodeURIComponent(workbook().getAttribute("href") ?? "")).toContain("Practise a clear request");
 });

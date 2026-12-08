@@ -22,6 +22,18 @@ function BookIcon() {
 /** A static, decorative miniature. Its enclosing project link is the only control. */
 export function CourseThumbnail({ projectId }: { projectId: string }) {
   const course = courseSnippets[projectId];
+  if (projectId === "barakaz" || projectId === "shazmeen") {
+    const academy = projectId === "barakaz";
+    return (
+      <div className={`course-thumbnail branded-thumb course-theme-${projectId}`} aria-hidden="true">
+        <div className="brand-thumb-bar"><BookIcon />{academy ? "Barakaz Vendor Academy" : "Shazmeen Bank / My Courses"}</div>
+        <div className="brand-thumb-grid">
+          <div><b>{academy ? "Vendor guides" : "Course content"}</b>{course.lessons.map((lesson) => <span key={lesson.title}>{lesson.title}</span>)}</div>
+          <div>{!academy && <div className="brand-thumb-media">▶</div>}<strong>{academy ? "Step-by-step product listing" : course.title}</strong><span>{academy ? "Before starting  ·  Listing workflow  ·  Quality assurance" : "Lesson player  ·  Workbook  ·  Progress"}</span></div>
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={`course-thumbnail course-theme-${projectId}`}
@@ -76,6 +88,12 @@ export function CoursePreview({ projectId }: { projectId: string }) {
   const [showAnswer, setShowAnswer] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const lesson = course.lessons[selected];
+  const academy = projectId === "barakaz";
+  const shazmeen = projectId === "shazmeen";
+  const branded = academy || shazmeen;
+  const workbook = shazmeen ? "data:text/plain;charset=utf-8," + encodeURIComponent(
+    `SHAZMEEN BANK · PORTFOLIO SAMPLE WORKBOOK\n\n${lesson.title}\n${lesson.intro}\n\n${lesson.task ?? lesson.steps?.join("\n") ?? ""}\n\nNotes:\n________________________________________________\n\nIllustrative portfolio material, not enrolled course content.\n`
+  ) : undefined;
   const total = course.lessons.length;
   const progress = Math.round((completed.length / total) * 100);
 
@@ -101,10 +119,11 @@ export function CoursePreview({ projectId }: { projectId: string }) {
         <span className="label">{course.label}</span>
         <span>EXPLORE THE LESSONS ↓</span>
       </div>
-      <div className="course-player">
+      <div className={`course-player${branded ? " branded-course" : ""}`}>
+        {branded && <div className="course-platform-bar"><BookIcon /><strong>{academy ? "Barakaz Vendor Academy" : "Shazmeen Bank"}</strong><span>{academy ? "Vendor resources" : "My Courses / Learning dashboard"}</span></div>}
         <div className="course-player-header">
           <div>
-            <p>{course.brand}</p>
+            <p>{academy ? "Vendor Academy / Product management" : shazmeen ? "My Courses / Sample module" : course.brand}</p>
             <h3>{course.title}</h3>
           </div>
           <div className="course-progress">
@@ -120,7 +139,7 @@ export function CoursePreview({ projectId }: { projectId: string }) {
         </div>
         <div className="course-player-body">
           <nav className="course-sidebar" aria-label="Preview course lessons">
-            <p className="label">COURSE CONTENT</p>
+            <p className="label">{academy ? "VENDOR GUIDES" : "COURSE CONTENT"}</p>
             <p className="course-module">{course.module}</p>
             <ol>
               {course.lessons.map((item, index) => (
@@ -162,6 +181,10 @@ export function CoursePreview({ projectId }: { projectId: string }) {
               {lesson.heading}
             </h4>
             <p className="course-intro">{lesson.intro}</p>
+            {shazmeen && <details key={selected} className="shazmeen-player-stage">
+              <summary><span aria-hidden="true">▷</span><strong>Open sample lesson walkthrough</strong><small>Text preview. Enrolled videos aren’t included.</small></summary>
+              <p>{lesson.steps?.[0] ?? lesson.task}</p>
+            </details>}
             {lesson.steps && (
               <ol className="course-steps">
                 {lesson.steps.map((step, index) => (
@@ -206,6 +229,8 @@ export function CoursePreview({ projectId }: { projectId: string }) {
               </aside>
             )}
             {lesson.simulation && <SoftwarePractice />}
+            {shazmeen && workbook && <div className="shazmeen-resources"><strong>Lesson downloads</strong><a href={workbook} download={`shazmeen-sample-workbook-${selected + 1}.txt`}><BookIcon /> Sample workbook <span aria-hidden="true">↓</span></a></div>}
+            {academy && <p className="academy-evidence"><a href="https://barakaz-docs.vercel.app/vendors/product-listing-tutorial" target="_blank" rel="noreferrer">Read the original Vendor Academy guide <span aria-hidden="true">↗</span></a></p>}
             <div className="course-lesson-footer">
               <button
                 className="course-complete"
@@ -233,6 +258,7 @@ export function CoursePreview({ projectId }: { projectId: string }) {
               )}
             </div>
           </div>
+          {academy && <aside className="academy-outline" aria-label="Guide overview"><strong>IN THIS GUIDE</strong>{course.lessons.map((item, index) => <button key={item.title} type="button" aria-pressed={index === selected} onClick={() => selectLesson(index)}>{item.title}</button>)}</aside>}
         </div>
       </div>
       <p className="course-preview-note">{course.note}</p>
