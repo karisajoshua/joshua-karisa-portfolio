@@ -8,6 +8,7 @@ export const toolkit: ToolGroup[] = [
   },
   {
     name: "Authoring & media",
+    detail: "Current practice: Storyline 360 and Camtasia",
     tools: [
       { name: "Storyline 360", logo: "articulate.svg", wide: true },
       { name: "Camtasia", logo: "camtasia.webp" },
@@ -15,7 +16,7 @@ export const toolkit: ToolGroup[] = [
   },
   {
     name: "Learning technology",
-    detail: "Custom learning platforms · SCORM · xAPI",
+    detail: "Built custom learning platforms · Exploring SCORM and xAPI",
   },
   {
     name: "Design & development",

@@ -22,13 +22,14 @@ function BookIcon() {
 /** A static, decorative miniature. Its enclosing project link is the only control. */
 export function CourseThumbnail({ projectId }: { projectId: string }) {
   const course = courseSnippets[projectId];
-  if (projectId === "barakaz" || projectId === "shazmeen") {
+  if (projectId === "barakaz" || projectId === "shazmeen" || projectId === "sstc") {
     const academy = projectId === "barakaz";
+    const lab = projectId === "sstc";
     return (
       <div className={`course-thumbnail branded-thumb course-theme-${projectId}`} aria-hidden="true">
-        <div className="brand-thumb-bar"><BookIcon />{academy ? "Barakaz Vendor Academy" : "Shazmeen Bank / My Courses"}</div>
+        <div className="brand-thumb-bar"><BookIcon />{academy ? "Barakaz Vendor Academy" : lab ? "SSTC / Digital Skills Lab" : "Shazmeen Bank / My Courses"}</div>
         <div className="brand-thumb-grid">
-          <div><b>{academy ? "Vendor guides" : "Course content"}</b>{course.lessons.map((lesson) => <span key={lesson.title}>{lesson.title}</span>)}</div>
+          <div><b>{academy ? "Vendor guides" : lab ? "Project steps" : "Course content"}</b>{course.lessons.map((lesson) => <span key={lesson.title}>{lesson.title}</span>)}</div>
           <div>{!academy && <div className="brand-thumb-media">▶</div>}<strong>{academy ? "Step-by-step product listing" : course.title}</strong><span>{academy ? "Before starting  ·  Listing workflow  ·  Quality assurance" : "Lesson player  ·  Workbook  ·  Progress"}</span></div>
         </div>
       </div>
@@ -90,10 +91,8 @@ export function CoursePreview({ projectId }: { projectId: string }) {
   const lesson = course.lessons[selected];
   const academy = projectId === "barakaz";
   const shazmeen = projectId === "shazmeen";
-  const branded = academy || shazmeen;
-  const workbook = shazmeen ? "data:text/plain;charset=utf-8," + encodeURIComponent(
-    `SHAZMEEN BANK · PORTFOLIO SAMPLE WORKBOOK\n\n${lesson.title}\n${lesson.intro}\n\n${lesson.task ?? lesson.steps?.join("\n") ?? ""}\n\nNotes:\n________________________________________________\n\nIllustrative portfolio material, not enrolled course content.\n`
-  ) : undefined;
+  const lab = projectId === "sstc";
+  const branded = academy || shazmeen || lab;
   const total = course.lessons.length;
   const progress = Math.round((completed.length / total) * 100);
 
@@ -120,7 +119,7 @@ export function CoursePreview({ projectId }: { projectId: string }) {
         <span>EXPLORE THE LESSONS ↓</span>
       </div>
       <div className={`course-player${branded ? " branded-course" : ""}`}>
-        {branded && <div className="course-platform-bar"><BookIcon /><strong>{academy ? "Barakaz Vendor Academy" : "Shazmeen Bank"}</strong><span>{academy ? "Vendor resources" : "My Courses / Learning dashboard"}</span></div>}
+        {branded && <div className="course-platform-bar"><BookIcon /><strong>{academy ? "Barakaz Vendor Academy" : lab ? "SSTC Digital Skills Lab" : "Shazmeen Bank"}</strong><span>{academy ? "Vendor resources" : lab ? "Smartphone studio" : "My Courses / Learning dashboard"}</span></div>}
         <div className="course-player-header">
           <div>
             <p>{academy ? "Vendor Academy / Product management" : shazmeen ? "My Courses / Sample module" : course.brand}</p>
@@ -181,10 +180,20 @@ export function CoursePreview({ projectId }: { projectId: string }) {
               {lesson.heading}
             </h4>
             <p className="course-intro">{lesson.intro}</p>
-            {shazmeen && <details key={selected} className="shazmeen-player-stage">
-              <summary><span aria-hidden="true">▷</span><strong>Open sample lesson walkthrough</strong><small>Text preview. Enrolled videos aren’t included.</small></summary>
-              <p>{lesson.steps?.[0] ?? lesson.task}</p>
-            </details>}
+            {(branded || projectId === "sstc") && (
+              <div className={`lesson-map lesson-map-${projectId}`} aria-label="Lesson format">
+                {academy ? "READ THE GUIDE · FOLLOW THE WALKTHROUGH · CHECK YOUR WORK" : shazmeen ? "WATCH THE LESSON · READ THE NOTES · USE THE WORKBOOK" : "WATCH THE DEMO · CREATE ON YOUR PHONE · REVIEW YOUR WORK"}
+              </div>
+            )}
+            {(shazmeen || projectId === "sstc" || (academy && selected === 1)) && (
+              <figure className={`lesson-poster lesson-poster-${projectId}`}>
+                <div className="lesson-poster-art">
+                  <span className="lesson-poster-icon" aria-hidden="true">▷</span>
+                  <div><span className="label">VIDEO THUMBNAIL · NOT PLAYABLE</span><strong>{academy ? "Product listing walkthrough" : lesson.title}</strong></div>
+                </div>
+                <figcaption>{shazmeen ? "Private course video. The poster shows where media appears in the learner player." : academy ? "Walkthrough placement shown for the public guide adaptation." : "Illustrative video placement for this module in development."}</figcaption>
+              </figure>
+            )}
             {lesson.steps && (
               <ol className="course-steps">
                 {lesson.steps.map((step, index) => (
@@ -229,7 +238,7 @@ export function CoursePreview({ projectId }: { projectId: string }) {
               </aside>
             )}
             {lesson.simulation && <SoftwarePractice />}
-            {shazmeen && workbook && <div className="shazmeen-resources"><strong>Lesson downloads</strong><a href={workbook} download={`shazmeen-sample-workbook-${selected + 1}.txt`}><BookIcon /> Sample workbook <span aria-hidden="true">↓</span></a></div>}
+            {shazmeen && <div className="shazmeen-resources"><strong>Lesson downloads</strong><p className="workbook-preview"><BookIcon /> <span>Lesson workbook</span><small>Private · not available in this preview</small></p></div>}
             {academy && <p className="academy-evidence"><a href="https://barakaz-docs.vercel.app/vendors/product-listing-tutorial" target="_blank" rel="noreferrer">Read the original Vendor Academy guide <span aria-hidden="true">↗</span></a></p>}
             <div className="course-lesson-footer">
               <button

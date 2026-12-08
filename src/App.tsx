@@ -56,15 +56,15 @@ function Home() {
         <div className="hero-bottom">
           <div>
             <p className="hero-description">
-              I turn complex systems into clear, practical learning experiences
-              that help people work with confidence.
+              I build learning platforms, software walkthroughs and job aids
+              that help teams use complex systems on their own.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
                 Explore selected work <Arrow direction="down" />
               </a>
-              <a className="text-link" href="#about">
-                Meet Joshua <Arrow direction="up" />
+              <a className="text-link" href="/work/zest#inside-course">
+                Try the software simulation <Arrow direction="up" />
               </a>
             </div>
           </div>
@@ -108,6 +108,16 @@ function Home() {
               <br />A closer look at the thinking and the work.
             </p>
           </Reveal>
+          <div className="recruiter-proof">
+            <a href="/work/barakaz#inside-course">
+              <img src="/images/barakaz-listing-guide.webp" alt="Public Barakaz Vendor Academy product-listing guide" loading="lazy" />
+              <span>BARAKAZ · PUBLIC VENDOR GUIDE</span><strong>Explore a real onboarding workflow <Arrow direction="up" /></strong>
+            </a>
+            <a href="/work/shazmeen#inside-course">
+              <img src="/images/shazmeen-courses.webp" alt="Public Shazmeen Bank catalogue showing the attachment masterclass" loading="lazy" />
+              <span>SHAZMEEN BANK · PUBLIC COURSE CATALOGUE</span><strong>Explore the learner-player reconstruction <Arrow direction="up" /></strong>
+            </a>
+          </div>
           {projects.slice(0, 2).map((project, index) => (
             <Reveal
               key={project.id}
@@ -341,6 +351,7 @@ function Home() {
               <div key={name}>
                 <dt>{name}</dt>
                 <dd>
+                  {tools && detail && <p className="toolkit-detail">{detail}</p>}
                   {tools ? (
                     <ul className="toolkit-brands">
                       {tools.map((tool) => (

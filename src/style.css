@@ -3359,9 +3359,6 @@ select:focus-visible {
 .course-theme-shazmeen .course-sidebar {padding-top:0;}
 .course-theme-shazmeen .course-sidebar > .label {background:#18181b;color:#fff;margin:0 0 16px;padding:14px;font-size:10px;}
 .course-theme-shazmeen .course-lesson {padding:clamp(16px,3vw,30px);}
-.shazmeen-player-stage {display:grid;place-content:center;justify-items:center;text-align:center;gap:7px;min-height:145px;aspect-ratio:2.35;background:radial-gradient(ellipse at 45% 80%,#3b2130,#17171c 65%);color:white;border-radius:8px;padding:14px;margin:20px 0;}
-.shazmeen-player-stage > span {display:grid;place-items:center;border:1px solid #ff85b4;border-radius:50%;width:38px;height:38px;color:#ff85b4;font-size:22px;}
-.shazmeen-player-stage small {font-size:11px;color:#e9dce5;}
 .shazmeen-resources {margin:24px 0 0;padding-top:16px;border-top:1px solid #e4e4e9;font-size:14px;}
 .shazmeen-resources a {display:flex;align-items:center;gap:10px;min-height:44px;padding:10px;margin-top:8px;border:1px solid #e4e4e9;border-radius:7px;color:#9b003d;}
 .shazmeen-resources a span {margin-left:auto;}
@@ -3393,9 +3390,36 @@ select:focus-visible {
  .course-theme-shazmeen .course-sidebar {padding-bottom:0;}
  .course-theme-shazmeen .course-sidebar > .label {margin-bottom:8px;padding:8px 12px;}
 }
-.shazmeen-player-stage {display:block;aspect-ratio:auto;}
-.shazmeen-player-stage summary {list-style:none;min-height:120px;display:grid;place-content:center;justify-items:center;gap:7px;cursor:pointer;}
-.shazmeen-player-stage summary::-webkit-details-marker {display:none;}
-.shazmeen-player-stage summary > span {display:grid;place-items:center;border:1px solid #ff85b4;border-radius:50%;width:38px;height:38px;color:#ff85b4;font-size:22px;}
-.shazmeen-player-stage summary:focus-visible {outline:2px solid #ff85b4;outline-offset:2px;}
-.shazmeen-player-stage > p {color:#fff5f9;margin:0 auto;padding:10px 8px 14px;max-width:400px;font-size:14px;}
+.lesson-map {margin:18px 0 14px;padding:10px 12px;border-radius:5px;background:var(--course-tint);color:var(--course-accent);font-size:10px;font-weight:720;letter-spacing:.04em;line-height:1.55;}
+.lesson-poster {margin:16px 0 20px;}
+.lesson-poster-art {min-height:128px;display:flex;align-items:center;gap:16px;padding:clamp(14px,4vw,30px);border-radius:8px;color:white;background:radial-gradient(ellipse at 90% 100%,#542839,#20131f 70%);}
+.lesson-poster-barakaz .lesson-poster-art {background:radial-gradient(ellipse at 85% 120%,#2a715c,#123d31 74%);}
+.lesson-poster-sstc .lesson-poster-art {background:linear-gradient(120deg,#152d33,#225953 65%,#765019);}
+.lesson-poster-icon {display:grid;place-items:center;min-width:38px;height:38px;border-radius:50%;border:1px solid #fff8;font-size:23px;}
+.lesson-poster-art .label {display:block;color:#ffdfeb;font-size:9px;letter-spacing:.08em;}
+.lesson-poster-sstc .lesson-poster-art .label,.lesson-poster-barakaz .lesson-poster-art .label {color:#f0e5c9;}
+.lesson-poster-art strong {display:block;margin-top:5px;font-size:clamp(15px,2vw,21px);line-height:1.25;}
+.lesson-poster figcaption {margin-top:7px;color:#535c63;font-size:11px;line-height:1.55;}
+.workbook-preview {display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;margin-top:8px;border:1px solid #e4e4e9;border-radius:7px;color:#55525a;}
+.workbook-preview small {margin-left:auto;font-size:10px;}
+.course-theme-sstc .branded-course {border-radius:15px;border-color:#ccd9d4;}
+.course-theme-sstc .course-platform-bar {background:#153f3b;color:white;}
+.course-theme-sstc .course-platform-bar > span,.course-theme-sstc .course-platform-bar svg {color:#ffe6b7;}
+.course-theme-sstc .course-player-body {grid-template-columns:minmax(0,2fr) minmax(200px,.8fr);background:#f6f5ed;min-height:auto;}
+.course-theme-sstc .course-sidebar {grid-column:2;grid-row:1;border-right:0;border-left:1px solid #dce4da;background:#edf3e8;}
+.course-theme-sstc .course-lesson {grid-column:1;grid-row:1;}
+@media (max-width:740px){
+  .course-theme-sstc .course-player-body {grid-template-columns:minmax(0,1fr);}
+  .course-theme-sstc .course-sidebar,.course-theme-sstc .course-lesson {grid-column:auto;grid-row:auto;}
+  .workbook-preview small {margin-left:0;}
+}
+
+.recruiter-proof {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 clamp(30px,5vw,62px);}
+.recruiter-proof > a {display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #c9d8d1;border-radius:9px;background:#fff;color:#142f2e;}
+.recruiter-proof > a:focus-visible {outline:2px solid #176d56;outline-offset:3px;}
+.recruiter-proof img {display:block;width:100%;aspect-ratio:2.65;object-fit:cover;object-position:top;border:1px solid #d9e2dc;border-radius:5px;}
+.recruiter-proof > a > span {font-size:8px;font-weight:700;letter-spacing:.10em;color:#345e55;}
+.recruiter-proof strong {display:flex;justify-content:space-between;gap:6px;font-size:clamp(11px,1.5vw,15px);line-height:1.35;}
+@media(max-width:460px){.recruiter-proof{gap:8px;}.recruiter-proof > a{padding:7px;}.recruiter-proof img{aspect-ratio:1.65;}}
+
+.toolkit-detail {margin:0 0 10px;color:#415650;font-size:11px;}
